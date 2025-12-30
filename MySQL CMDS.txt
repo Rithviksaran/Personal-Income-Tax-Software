@@ -1,0 +1,29 @@
+1. Create and use the database
+CREATE DATABASE IF NOT EXISTS INCOME_TAX_SOFTWARE;
+USE INCOME_TAX_SOFTWARE;
+
+2. Create the User Details table
+CREATE TABLE DETAILS (
+    BANK_ACCOUNT_NO BIGINT PRIMARY KEY,
+    NAME VARCHAR(100),
+    INCOME_BEFORE_TAX FLOAT);
+
+3. Create the Computed results table
+CREATE TABLE COMPUTED_TAX (
+    BANK_ACCOUNT_NO BIGINT,
+    TAX_PAYABLE FLOAT,
+    SLAB_REFERRED VARCHAR(50),
+    INCOME_AFTER_TAX FLOAT,
+    TIME DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (BANK_ACCOUNT_NO) REFERENCES DETAILS(BANK_ACCOUNT_NO));
+
+4. Optional: Insert some sample data to test the Python script
+INSERT INTO DETAILS (BANK_ACCOUNT_NO, NAME, INCOME_BEFORE_TAX) 
+VALUES (1121239215459873, 'John William', 850000);
+
+-- Note: The Python script will handle the calculations and update the COMPUTED_TAX table automatically when you select option 2.
+
+
+Test Runs:
+1st Bank Account: 1121239215459873
+2nd Bank Account: 1291982478430518
